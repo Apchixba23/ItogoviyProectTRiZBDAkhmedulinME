@@ -1,0 +1,42 @@
+﻿<Window x:Class="BookWorldTerminal.OrdersWindow"
+         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Книжный мир — Управление заказами" Height="560" Width="980"
+        WindowStartupLocation="CenterOwner">
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Список заказов (Менеджер / Администратор)" FontSize="20" FontWeight="Bold" Margin="0,0,0,10"/>
+
+        <DataGrid x:Name="OrdersGrid" Grid.Row="1" AutoGenerateColumns="False" IsReadOnly="True"
+                  SelectionMode="Single" SelectionChanged="OrdersGrid_SelectionChanged"
+                  HeadersVisibility="Column" GridLinesVisibility="Horizontal" RowHeight="32">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="№" Binding="{Binding OrderID}" Width="45"/>
+                <DataGridTextColumn Header="Дата заказа" Binding="{Binding OrderDateText}" Width="95"/>
+                <DataGridTextColumn Header="Дата доставки" Binding="{Binding DeliveryDateText}" Width="105"/>
+                <DataGridTextColumn Header="Клиент" Binding="{Binding ClientName}" Width="190"/>
+                <DataGridTextColumn Header="Код" Binding="{Binding PickupCode}" Width="55"/>
+                <DataGridTextColumn Header="Статус" Binding="{Binding StatusName}" Width="115"/>
+                <DataGridTextColumn Header="Состав заказа" Binding="{Binding ItemsSummary}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <Border Grid.Row="2" Background="#F9F6EE" BorderBrush="#DAA520" BorderThickness="1" Padding="10" Margin="0,10,0,0">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock Text="Статус заказа:" VerticalAlignment="Center" Margin="0,0,8,0" FontWeight="Bold"/>
+                <ComboBox x:Name="StatusBox" Width="170" Height="28" DisplayMemberPath="Value" SelectedValuePath="Key" Margin="0,0,20,0"/>
+
+                <TextBlock Text="Дата доставки:" VerticalAlignment="Center" Margin="0,0,8,0" FontWeight="Bold"/>
+                <DatePicker x:Name="DeliveryPicker" Width="150" Height="28" Margin="0,0,20,0"/>
+
+                <Button Content="Сохранить изменения" Click="Save_Click" FontWeight="Bold"/>
+                <Button Content="Закрыть" Click="Close_Click" Background="#555555"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
